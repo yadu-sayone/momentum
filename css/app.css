@@ -1,0 +1,7 @@
+/* App-only additions for the phase 1 build. All visual styles come from momentum.css (design system v1.2). */
+
+/* momentum.css sets display:flex on .m-error and .m-empty, which would override the hidden attribute. */
+[hidden] { display: none !important; }
+
+/* The list title receives focus programmatically only (tabindex="-1"); no ring needed for that case. */
+.m-list-title:focus { outline: none; }

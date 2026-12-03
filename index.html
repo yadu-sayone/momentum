@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momentum</title>
+<link rel="icon" type="image/png" href="assets/momentum-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/momentum.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<!-- Momentum phase 1 (no login). Markup follows the approved Step 09 screens D-01 to D-09 and design system v1.2. -->
+<div class="m-shell">
+<main class="m-app">
+<header class="m-header">
+<div class="m-header-top"><h1 class="m-brand"><img class="m-logo-img" src="assets/momentum-logo.png" alt="Momentum" width="1200" height="194"></h1></div>
+<p class="m-tagline">Plan<span class="m-dot" aria-hidden="true"></span>Focus<span class="m-dot" aria-hidden="true"></span>Achieve</p>
+</header>
+
+<section aria-labelledby="summary-title">
+<h2 id="summary-title" class="m-sr">Task summary</h2>
+<dl class="m-stats">
+<div class="m-stat"><dt><svg class="m-ico m-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"></path></svg>Total</dt><dd id="stat-total">0</dd></div>
+<div class="m-stat"><dt><svg class="m-ico m-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle></svg>Pending</dt><dd id="stat-pending">0</dd></div>
+<div class="m-stat"><dt><svg class="m-ico m-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>Completed</dt><dd id="stat-completed">0</dd></div>
+</dl>
+</section>
+
+<form id="add-form" class="m-card m-add" novalidate>
+<label class="m-label" for="new-task">New task</label>
+<div class="m-add-row">
+<input id="new-task" class="m-input" type="text" autocomplete="off" placeholder="What do you need to do?">
+<button type="submit" class="m-btn m-btn--primary"><svg class="m-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add Task</button>
+</div>
+<p id="new-task-error" class="m-error" role="alert" hidden><svg class="m-ico m-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></svg>Enter a task description before adding it.</p>
+</form>
+
+<section aria-labelledby="list-title" style="display: flex; flex-direction: column; gap: 16px">
+<div class="m-toolbar"><h2 id="list-title" class="m-list-title" tabindex="-1">All tasks</h2><div class="m-filters" role="group" aria-label="Filter tasks by status"><button type="button" class="m-filter" data-filter="all" aria-pressed="true"><svg class="m-ico m-ico--sm m-filter-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4 4L19 7"></path></svg>All</button><button type="button" class="m-filter" data-filter="pending" aria-pressed="false"><svg class="m-ico m-ico--sm m-filter-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4 4L19 7"></path></svg>Pending</button><button type="button" class="m-filter" data-filter="completed" aria-pressed="false"><svg class="m-ico m-ico--sm m-filter-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4 4L19 7"></path></svg>Completed</button></div></div>
+<ul id="task-list" class="m-list"></ul>
+<div id="empty-state" class="m-empty" role="status" hidden><span class="m-empty-icon" aria-hidden="true"><svg class="m-ico m-ico--lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4V3h6v1M9 11h6M9 15h4"></path></svg></span><h3 id="empty-title">No tasks yet</h3><p id="empty-body">Add your first task above to get started.</p></div>
+</section>
+
+<p id="announcer" class="m-sr" aria-live="polite"></p>
+</main>
+</div>
+
+<template id="tpl-task">
+<li class="m-task"><div class="m-task-main"><span class="m-check"><input type="checkbox"><span class="m-check-box" aria-hidden="true"><svg class="m-ico m-ico--sm m-ico--white" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4 4L19 7"></path></svg></span></span><label class="m-task-text"></label><span class="m-status-tag" aria-hidden="true">Completed</span></div><div class="m-task-actions"><button type="button" class="m-btn m-btn--ghost m-btn--sm" data-action="edit"><svg class="m-ico m-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>Edit</button><button type="button" class="m-btn m-btn--danger m-btn--sm" data-action="delete"><svg class="m-ico m-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>Delete</button></div></li>
+</template>
+
+<template id="tpl-edit">
+<li class="m-task is-editing"><form class="m-edit-form" novalidate style="display: flex; flex-direction: column; gap: 12px"><label class="m-label">Edit task</label><input class="m-input m-input--sm" type="text" autocomplete="off"><p class="m-error" role="alert" hidden><svg class="m-ico m-ico--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5h.01"></path></svg>A task can't be empty. Type a description, or Cancel to keep the original.</p><div class="m-edit-actions"><button type="button" class="m-btn m-btn--secondary m-btn--sm" data-action="cancel">Cancel</button><button type="submit" class="m-btn m-btn--primary m-btn--sm">Save</button></div></form></li>
+</template>
+</body>
+</html>
